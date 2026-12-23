@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Lojano Puyanguense</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #eef3f6; color: #2b1d16; font-family: Georgia, serif; line-height: 1.7; }
+  .caja { max-width: 720px; margin: auto; padding: 40px 24px; }
+  header { background: #5b2333; color: #fff; text-align: center; }
+  header h1 { font-size: clamp(2.4rem, 9vw, 4.2rem); line-height: 1.1; }
+  h2 { color: #5b2333; margin-bottom: 16px; }
+  .plato { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted #5b2333; padding: 10px 0; }
+  input, select, button { font: inherit; width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #5b2333; border-radius: 4px; }
+  label { display: block; margin-bottom: 12px; }
+  button { background: #5b2333; color: #fff; cursor: pointer; }
+  :focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+  #total { margin-top: 16px; font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <div class="caja">
+    <h1>Café Lojano Puyanguense</h1>
+    <p>Café de Puyango, Loja, recién molido para cada taza.</p>
+  </div>
+</header>
+<main>
+  <section class="caja">
+    <h2>Menú</h2>
+    <div id="menu"></div>
+  </section>
+  <section class="caja">
+    <h2>Calcula tu pedido</h2>
+    <form id="pedido">
+      <label>Producto <select id="producto"></select></label>
+      <label>Cantidad <input type="number" id="cantidad" min="1" max="20" value="1" required></label>
+      <button>Calcular total</button>
+    </form>
+    <p id="total" aria-live="polite"></p>
+  </section>
+</main>
+<footer class="caja">Los precios son referenciales.</footer>
+<script>
+const productos = [
+  ['Espresso', 1.25], ['Capuchino', 2.50], ['Chocolate caliente', 2.25],
+  ['Humita', 1.50], ['Empanada de verde', 1.75]
+];
+const $ = id => document.getElementById(id);
+
+productos.forEach(([nombre, precio], i) => {
+  $('menu').insertAdjacentHTML('beforeend',
+    `<div class="plato"><span>${nombre}</span><span>$${precio.toFixed(2)}</span></div>`);
+  $('producto').add(new Option(nombre, i));
+});
+
+$('pedido').onsubmit = e => {
+  e.preventDefault();
+  const [nombre, precio] = productos[$('producto').value];
+  const n = Number($('cantidad').value);
+  $('total').textContent = `${n} × ${nombre}: $${(n * precio).toFixed(2)}`;
+};
+</script>
+</body>
+</html>
